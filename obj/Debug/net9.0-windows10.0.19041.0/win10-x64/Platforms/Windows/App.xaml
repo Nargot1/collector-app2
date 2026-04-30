@@ -1,0 +1,9 @@
+﻿<maui:MauiWinUIApplication
+    x:Class="collector_app.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui"
+    xmlns:local="using:collector_app.WinUI">
+
+</maui:MauiWinUIApplication>
+

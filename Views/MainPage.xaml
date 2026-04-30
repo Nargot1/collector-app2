@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="collector_app.MainPage"
+             x:Name="RootPage"
+             Title="Twoje kolekcje"
+             BackgroundColor="#DBC9A3">
+    <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,*">
+        <Label Grid.Row="0"
+               Text="System zarzadzania kolekcjonerstwem"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="#4B4537" />
+
+        <Button Grid.Row="2"
+                Margin="0,12,0,12"
+                Text="+ Dodaj kolekcje"
+                Clicked="OnAddCollectionClicked"
+                BackgroundColor="#6D6451"
+                TextColor="#DBC9A3"
+                CornerRadius="10" />
+
+        <CollectionView x:Name="CollectionsView"
+                        Grid.Row="3"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Brak kolekcji. Dodaj pierwsza kolekcje przyciskiem powyzej."
+                       TextColor="#6D6451"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,0,0,10"
+                           Padding="12"
+                           BackgroundColor="#F3E9D3"
+                           BorderColor="#6D6451"
+                           CornerRadius="10"
+                           HasShadow="False">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#4B4537" />
+                                <Label Text="{Binding ItemsCount, StringFormat='Elementy: {0}'}"
+                                       FontSize="13"
+                                       TextColor="#6D6451" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text=">"
+                                   FontSize="20"
+                                   TextColor="#6D6451"
+                                   VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCollectionTapped" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
